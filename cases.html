@@ -106,5 +106,23 @@ q.addEventListener('input',render);
 fetch('cases_all.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{all=Array.isArray(d)?d:[];render()}).catch(()=>{list.innerHTML='<p class="empty">사례를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>'});
 }
 </script>
+<!-- 네이버 광고 전환 추적 -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add={};
+wcs_add["wa"] = "s_23a2362f25ec";
+if (!_nasa) var _nasa={};
+if(window.wcs){
+wcs.inflow("enginedoctor.co.kr");
+wcs_do();
+}
+/* 상담 문의(전화) 버튼 클릭 → 전환(신청/예약) */
+document.addEventListener("click",function(e){
+  var a=e.target.closest && e.target.closest('a[href^="tel:"]');
+  if(!a||!window.wcs) return;
+  var _conv={}; _conv["cnv"]=wcs.cnv("4","1");
+  wcs_do(_conv);
+});
+</script>
 </body>
 </html>
