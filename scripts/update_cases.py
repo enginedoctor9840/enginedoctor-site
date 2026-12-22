@@ -4,7 +4,7 @@ GitHub Actions에서 하루 한 번 실행된다. 표준 라이브러리만 사�
 import json, re, sys, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
-BLOG_ID = "gk8192"
+BLOG_ID = "enginedoctor"
 RSS = f"https://rss.blog.naver.com/{BLOG_ID}.xml"
 OUT = "latest.json"
 STATS = "stats.json"
